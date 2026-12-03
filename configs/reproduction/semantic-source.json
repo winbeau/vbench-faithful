@@ -14,16 +14,16 @@
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/action_lexicon.py",
-      "bytes": 2829,
-      "sha256": "0f721886d08196c4969eca10d21663fdd20a880ac182ee41fc48b2ea161940fd",
+      "bytes": 7369,
+      "sha256": "d6778d710d399bb34e298e1f7de20ea49a03b276ae1dd487d01cb6110404808d",
       "published_path": "code/vbench_prompts_compile/src/vbench_prompts_compile/action_lexicon.py",
       "published_sha256": "0f721886d08196c4969eca10d21663fdd20a880ac182ee41fc48b2ea161940fd",
       "integration": "byte-identical"
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/action_repair.py",
-      "bytes": 8441,
-      "sha256": "896cd39d5ecb195c6df13a1003b225c10dba66ffca1c6a03ebcf2c34bcdf14bb",
+      "bytes": 8067,
+      "sha256": "ac1e144f3ee92bbc19faf27af704a14611eabc2a4ee38e6e9cf780493c22f640",
       "published_path": "code/vbench_prompts_compile/src/vbench_prompts_compile/action_repair.py",
       "published_sha256": "896cd39d5ecb195c6df13a1003b225c10dba66ffca1c6a03ebcf2c34bcdf14bb",
       "integration": "byte-identical"
@@ -38,8 +38,8 @@
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/inference.py",
-      "bytes": 18405,
-      "sha256": "0f372349783afc8a5f58fdd508a53869ed71076231f106bfd6195aecd526320d",
+      "bytes": 18292,
+      "sha256": "61a029b9aabcba80781c0639e7a37b50f06f12426aed77b34047e4a6f94774d9",
       "published_path": "code/vbench_prompts_compile/src/vbench_prompts_compile/inference.py",
       "published_sha256": "0f372349783afc8a5f58fdd508a53869ed71076231f106bfd6195aecd526320d",
       "integration": "byte-identical"
@@ -62,8 +62,8 @@
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/objects_repair.py",
-      "bytes": 4945,
-      "sha256": "cb1ad8a80d062ebfb6643efc73c16525038e9679ed7c37154c32906fbb2ee3ba",
+      "bytes": 6185,
+      "sha256": "480b3b8c0c11c21e4bb550dda06590b17985cb60d0becd40e072add1cfa01e82",
       "published_path": "code/vbench_prompts_compile/src/vbench_prompts_compile/objects_repair.py",
       "published_sha256": "cb1ad8a80d062ebfb6643efc73c16525038e9679ed7c37154c32906fbb2ee3ba",
       "integration": "byte-identical"
@@ -78,16 +78,16 @@
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/records.py",
-      "bytes": 22706,
-      "sha256": "229b7621bda598f172ad25d55c9f15f995abdc3fc425476d384416de74b7b639",
+      "bytes": 22894,
+      "sha256": "3e02d3340b709db32c42afe1377ca3426304eefb75bb66ca127d545949d4b784",
       "published_path": "code/vbench_prompts_compile/src/vbench_prompts_compile/records.py",
       "published_sha256": "229b7621bda598f172ad25d55c9f15f995abdc3fc425476d384416de74b7b639",
       "integration": "byte-identical"
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/scoring.py",
-      "bytes": 9773,
-      "sha256": "7bc139b3cee0a5fcc0bf94f9c62c4813e4f92e285e366facfde7f683c7486c77",
+      "bytes": 10300,
+      "sha256": "92c35857bb8790f7516499dcdc21f68d2ff6185d000a18df8d5709d2f7379590",
       "published_path": "code/vbench_prompts_compile/scripts/score_matrix.py",
       "published_sha256": "57840be5df48268cd9ac94952a64c5d66d92a138ca831137d3c89d03f30b1491",
       "integration": "unchanged functions; package-relative imports"
@@ -102,8 +102,8 @@
     },
     {
       "path": "packages/prompt-compiler/src/vbench_prompts_compile/spatial_repair.py",
-      "bytes": 3177,
-      "sha256": "0adc119464fa9c3698327d9cbdb8f857ef916e7b237996db071d18bc779bfe4c",
+      "bytes": 3174,
+      "sha256": "2c3dbf1177cff592d0e12af48c767dbd1edfc5d312dd6fc37d2763a2a62c5299",
       "published_path": "code/vbench_prompts_compile/src/vbench_prompts_compile/spatial_repair.py",
       "published_sha256": "0adc119464fa9c3698327d9cbdb8f857ef916e7b237996db071d18bc779bfe4c",
       "integration": "byte-identical"

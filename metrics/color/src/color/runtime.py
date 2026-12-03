@@ -45,7 +45,7 @@ def evaluate_audit(videos, metadata, device, config, *, variant):
     for video in videos:
         entry = metadata.get(video.name, {})
         fields = {**result_identity(video, entry), "backend": "audit", "variant": variant,
-                  "formula_version": "color-" + variant + "-v1",
+                  "formula_version": "color-" + variant,
                   "provenance": {**model.provenance, "vocabulary": vocabulary.provenance,
                                  "compiler": compiler.provenance if compiler else {"kind": "metadata",
                                  "scope": "explicit deterministic metadata experiment; not prompt-only LLM"}}}

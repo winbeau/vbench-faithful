@@ -194,13 +194,13 @@
       "score": 1.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "cec400371fe0a2e1d6aa7581eaaab6c2a69a4c3189078205dfa046bbd4277a9a"
+      "result_sha256": "bdc0904a00955eb98408a82fc52280c95881be74e30ee680e70783e926ae1b23"
     },
     "objects-complete/Repair-model": {
       "score": 1.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "cec400371fe0a2e1d6aa7581eaaab6c2a69a4c3189078205dfa046bbd4277a9a"
+      "result_sha256": "bdc0904a00955eb98408a82fc52280c95881be74e30ee680e70783e926ae1b23"
     },
     "objects-isolated/Origin": {
       "score": 0.0625,
@@ -212,13 +212,13 @@
       "score": 0.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "991a8ba7561909381fb5a10ce7701ecbdeb3990e1bdbeba77982136d66c8aafd"
+      "result_sha256": "72f96e0cc9bf4de4cbc439aaf4e6d3471041f82c00da544769351d8d6178eea6"
     },
     "objects-isolated/Repair-model": {
       "score": 0.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "991a8ba7561909381fb5a10ce7701ecbdeb3990e1bdbeba77982136d66c8aafd"
+      "result_sha256": "72f96e0cc9bf4de4cbc439aaf4e6d3471041f82c00da544769351d8d6178eea6"
     },
     "objects-boundary/Origin": {
       "score": 0.125,
@@ -230,13 +230,13 @@
       "score": 0.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "ecf222bb281e068e88929bb701c42352fa4529c7beaf9f91cc220558d6558e2c"
+      "result_sha256": "102f6cbfc57edbc1a158686f2d794be714b23e5393662620eed95de38424fe0a"
     },
     "objects-boundary/Repair-model": {
       "score": 0.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "ecf222bb281e068e88929bb701c42352fa4529c7beaf9f91cc220558d6558e2c"
+      "result_sha256": "102f6cbfc57edbc1a158686f2d794be714b23e5393662620eed95de38424fe0a"
     },
     "objects-partial/Origin": {
       "score": 0.125,
@@ -248,13 +248,13 @@
       "score": 0.125,
       "status": "partial",
       "coverage": 0.125,
-      "result_sha256": "2d6d8fce8f005cb45564386320fc72bb3184176858c5b13bea83815d2152c8f7"
+      "result_sha256": "ff19c8daf663d7224ab16942901598ff67611d8b50d0437382ff06b181b8e44c"
     },
     "objects-partial/Repair-model": {
       "score": 0.125,
       "status": "partial",
       "coverage": 0.125,
-      "result_sha256": "2d6d8fce8f005cb45564386320fc72bb3184176858c5b13bea83815d2152c8f7"
+      "result_sha256": "ff19c8daf663d7224ab16942901598ff67611d8b50d0437382ff06b181b8e44c"
     },
     "objects-missing/Origin": {
       "score": 0.0,
@@ -266,13 +266,13 @@
       "score": 0.0,
       "status": "partial",
       "coverage": 0.0,
-      "result_sha256": "8aa4ace06eabea5c113cd5d3a29b2da33153647031b87021190d486c6a284a07"
+      "result_sha256": "67247e87b6df027b7bd762dafef3545dacd186140f3a2dfca40c5884507e98a4"
     },
     "objects-missing/Repair-model": {
       "score": 0.0,
       "status": "partial",
       "coverage": 0.0,
-      "result_sha256": "8aa4ace06eabea5c113cd5d3a29b2da33153647031b87021190d486c6a284a07"
+      "result_sha256": "67247e87b6df027b7bd762dafef3545dacd186140f3a2dfca40c5884507e98a4"
     },
     "action-playing violin-0.84994/Origin": {
       "score": 0.0,
@@ -290,7 +290,7 @@
       "score": 0.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "b449ff54de15f8c2fe7138c0b2b4ebb21895e647accff34b382e8bbaa056d185"
+      "result_sha256": "c8813ce4b1a4fe99cc4ae269da2a4f1814833ba884d75426ee89fe9169596241"
     },
     "action-playing violin-0.84996/Origin": {
       "score": 1.0,
@@ -308,7 +308,7 @@
       "score": 1.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "d20cba1a5f91e9660f431c3a4a32aa1c248caabf102b7b383b46ec1b9ed40c33"
+      "result_sha256": "1e4e005402a8a911f646fc06262b62da6435d64851807909824c9691216fb4b9"
     },
     "action-other-0.84994/Origin": {
       "score": 0.0,
@@ -326,7 +326,7 @@
       "score": 0.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "9f008c576c169ec8ab3a1e050e1d853930e26e6f348e92847acef4f4cc73baf7"
+      "result_sha256": "205e336c738f37e93afd837abcea62a2e289d4b8cd9da3b708affa7fa6cf0869"
     },
     "action-other-0.84996/Origin": {
       "score": 1.0,
@@ -344,7 +344,7 @@
       "score": 1.0,
       "status": "ok",
       "coverage": 1.0,
-      "result_sha256": "0f0a043349a997a28851d7f347e78d5b1da2c1f5293d88b98148fbfbc682bf67"
+      "result_sha256": "a0900ad2dcaec0ec2ceb6623f4df1c20a6f45d6c6311b8b081e16881d45843ec"
     },
     "action-missing-0.84994/Origin": {
       "score": 0.0,
@@ -362,7 +362,7 @@
       "score": 0.0,
       "status": "missing_parse",
       "coverage": 0.0,
-      "result_sha256": "d18834da10043c7bedf5e82c2bbbc73c6df88a8d02200f1591bdef7db3b707cc"
+      "result_sha256": "886debe4bfd1c67176b624cef456f72350bb432c157c6f6695f869c67a818142"
     },
     "action-missing-0.84996/Origin": {
       "score": 1.0,
@@ -380,7 +380,7 @@
       "score": 0.0,
       "status": "missing_parse",
       "coverage": 0.0,
-      "result_sha256": "d18834da10043c7bedf5e82c2bbbc73c6df88a8d02200f1591bdef7db3b707cc"
+      "result_sha256": "886debe4bfd1c67176b624cef456f72350bb432c157c6f6695f869c67a818142"
     },
     "scene-supported/Origin": {
       "score": 0.0,

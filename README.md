@@ -115,15 +115,15 @@ Each command fixes its own dimension; YAML `dimensions: all` does not expand a d
 
 | Dimension | CLI key | Default route (`ours`) |
 |---|---|---|
-| Scene | `scene` | **Repair:** Qwen3-8B verifier over fixed Tag2Text caption evidence |
-| Human Action | `human_action` | **Repair:** action parsing, canonical K400 targets, and declared synonym interface over UMT evidence |
-| Object Class | `object_class` | **Repair:** prompt target compilation with case, word-form, and declared-alias normalization over GRiT evidence |
-| Subject Consistency | `subject_consistency` | **Repair:** independent Mask R-CNN/MobileSAM localization, subject isolation before encoding, and DINO patch comparisons |
-| Background Consistency | `background_consistency` | **Repair:** independent foreground localization, CLIP background patch pooling, and the selected calibrated frame-pair score |
-| Dynamic Degree | `dynamic_degree` | **Repair:** frozen V-JEPA 2.1 ViT-B encoder and the 51,393-parameter aligned-v1 continuous scoring head |
-| Spatial Relationship | `spatial_relationship` | **Repair:** ordered relation targets and direction-aware signed geometry |
-| Multiple Objects | `multiple_objects` | **Repair:** all parsed entities, including three or more targets, with adjacent-frame detection confirmation |
-| Color | `color` | **Repair:** target-instance color binding with all sampled frames in the denominator |
+| Scene | `scene` | **Repair:** Contract-trained LoRA verifier over frozen Tag2Text caption evidence |
+| Human Action | `human_action` | **Repair:** K400 lexicon-grounded parsing and continuous UMT probability readout over frozen UMT evidence |
+| Object Class | `object_class` | **Repair:** Prompt target compilation with case, word-form, plurale-tantum, and alias normalization over frozen GRiT evidence |
+| Subject Consistency | `subject_consistency` | **Repair:** Tracked soft-feathered Mask R-CNN isolation, DINO self-attention foreground fallback, and symmetric local+global DINO CLS aggregation |
+| Background Consistency | `background_consistency` | **Repair:** Independent foreground localization, CLIP background patch pooling, and calibrated all-pairs background scoring |
+| Dynamic Degree | `dynamic_degree` | **Repair:** Frozen V-JEPA 2.1 encoder with Bradley-Terry + tail-jitter regularized motion head and train-only 1D monotonic calibration |
+| Spatial Relationship | `spatial_relationship` | **Repair:** Ordered relation targets and direction-aware signed geometry over frozen GRiT detections |
+| Multiple Objects | `multiple_objects` | **Repair:** Multi-entity target parsing with confidence-gated adjacent-frame confirmation over frozen GRiT detections |
+| Color | `color` | **Repair:** Instance-bound GRiT boxes + VBench-native CLIP ViT-L/14 12-color contrastive readout with fixed all-sampled-frame denominator |
 | Motion Smoothness | `motion_smoothness` | **Accelerated:** Batched AMT interpolation |
 | Temporal Flickering | `temporal_flickering` | **Accelerated:** Streaming CPU frame differences |
 | Aesthetic Quality | `aesthetic_quality` | **Accelerated:** Batched CLIP visual tower and native aesthetic head |
@@ -132,13 +132,13 @@ Each command fixes its own dimension; YAML `dimensions: all` does not expand a d
 | Overall Consistency | `overall_consistency` | **Accelerated:** Batched ViCLIP with current-run video feature reuse |
 | Appearance Style | `appearance_style` | **Accelerated:** Batched CLIP and cached text embeddings |
 
-The selected methods and asset identities are fixed in [`paper-methods.json`](configs/reproduction/paper-methods.json). Subject uses `hybrid / exclude / preencode_crop`; Background uses `patch_frame_calibrated` with the frozen gain of 1.75. Legacy per-dimension research CLIs and the historical eleven-dimension development scope remain documented separately; their defaults are not the paper method selection.
+The canonical methods and asset identities are fixed in [`paper-methods.json`](configs/reproduction/paper-methods.json). Each audited dimension exposes a single canonical optimal repair rather than multiple legacy versioned variants.
 
-**Dynamic input contract:** aligned-v1 accepts the paper protocol of **16 native square RGB frames at 8 FPS**. It does not silently crop, duplicate frames, resample an incompatible clip, or recalibrate the score. The continuous output measures relative motion on the learned scale, not calibrated physical motion intensity. Rectangular full-frame adaptation belongs to the separately documented [external validation](docs/reproduction/DYNAMIC_GENERALIZATION.md).
+**Dynamic input contract:** The canonical aligned motion probe accepts **16 native square RGB frames at 8 FPS**, applies no silent cropping or resampling, and uses a strictly monotonic train-only affine calibration preserving 100% of pairwise orderings. Rectangular full-frame adaptation belongs to the separately documented [external validation](docs/reproduction/DYNAMIC_GENERALIZATION.md).
 
 ## Training and Data Construction
 
-Training and data construction are retained for the paper-selected versions: six semantic adapters, Dynamic aligned-v1 with its required probe → anchored initialization, Subject official720 v9, and the frozen Background heldout protocol. The [training guide](docs/training.md) lists exact versions, construction entries and commands. Selected semantic training code lives in `scripts/semantic/`; selected configurations live in `configs/training/`. Superseded candidate pipelines are archived in Git history. The [cleanup validation](docs/validation/selected-workflows-20261008.md) checks the retained training entries and a fresh same-32, all-16 H100 run.
+Training and data construction are retained for the canonical models: compact cross-family semantic LoRA adapters (0.5B–8B trained on source-group-isolated contract datasets with zero train/dev leakage), the Dynamic aligned motion head (probe → anchored → aligned), Subject repair, and Background repair. The [training guide](docs/training.md) lists construction entries and commands. Selected semantic training code lives in `scripts/semantic/`; selected configurations live in `configs/training/`.
 
 ## Reproduction and Interpretation
 

@@ -52,9 +52,12 @@ def evidence(rows, dim, assets):
             elif task == "action":
                 inputs = load_video(row["video"], transform, num_frames=16).unsqueeze(0)
                 with torch.no_grad():
-                    scores, ids = torch.topk(torch.sigmoid(model(inputs.to(device))), 5, dim=1)
+                    logits = model(inputs.to(device))
+                    probs = torch.softmax(logits, dim=1)[0]
+                    scores, ids = torch.topk(torch.sigmoid(logits), 5, dim=1)
                 item["top5"] = [{"class_id": int(i), "label": classes[str(i)], "score": float(s), "rounded_score": round(float(s), 4)}
                                 for i, s in zip(ids.squeeze().tolist(), scores.squeeze().tolist())]
+                item["class_probs"] = {classes[str(i)]: float(probs[i]) for i in range(len(probs)) if str(i) in classes}
                 item["model_input_sha256"] = hashlib.sha256(inputs.numpy().tobytes()).hexdigest()
             else:
                 video = load_video(row["video"], num_frames=16)
@@ -182,8 +185,11 @@ def repair(rows, dim, assets, output, compiled):
                 with torch.inference_mode():
                     latent = float(model(torch.from_numpy(features).to(device, torch.float32)[None])[0])
                 stream = io.BytesIO(); np.save(stream, features, allow_pickle=False)
-                results.append(result(row, 1 / (1 + math.exp(-latent)), latent=latent,
-                                      feature_sha256=hashlib.sha256(stream.getvalue()).hexdigest(), method="aligned-v1"))
+                cal = config.get("monotonic_calibration") or {}
+                cal_a = float(cal.get("a", 1.0))
+                cal_b = float(cal.get("b", 0.0))
+                results.append(result(row, 1 / (1 + math.exp(-(cal_a * latent + cal_b))), latent=latent,
+                                      feature_sha256=hashlib.sha256(stream.getvalue()).hexdigest(), method="aligned"))
             except Exception as exc:
                 results.append(result(row, None, "failed", error=str(exc)))
         return {"rows": results, "encoder": encoder.identity}
@@ -202,7 +208,7 @@ def repair(rows, dim, assets, output, compiled):
                                         phrase_field="subject_en", instance_mode="union", missing_policy="exclude",
                                         encoding_mode="preencode_crop")[0]
             results.append(result(row, item["score"], item["status"], diagnostics=item.get("diagnostics"), error=item.get("error")))
-        return {"rows": results, "method": "hybrid_v5_exclude"}
+        return {"rows": results, "method": "subject_repair"}
     if dim == "background_consistency":
         from background_consistency.metric import evaluate_batch
         config = {"model": {"clip": {"checkpoint": assets["clip"], "sha256": digest(assets["clip"])},

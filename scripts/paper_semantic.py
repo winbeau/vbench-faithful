@@ -84,14 +84,14 @@ def main():
             for prompt, user in zip(prompts, users):
                 key = text_key(task, prompt)
                 value = model.predict(task, user, max_new_tokens=96, canonicalize_entity_output=task == "objects",
-                                      action_interface="repair-v2.1", action_prompt=prompt)
+                                      action_interface="repair", action_prompt=prompt)
                 predictions[key] = value.value
                 records.append({"request_id": key, "prompt": prompt, **value.as_dict()})
     results = []
     for row in rows:
         item = {"task": task, "prompt": row["prompt"], "eligible": True, "official_target": None}
         scored = score_one(item, "Repair-model", evidence[row["id"]], predictions, vocabulary, codec,
-                           spatial_backend="repair-v2", action_interface="repair-v2.1", objects_backend="repair-v2")
+                           spatial_backend="repair", action_interface="repair", objects_backend="repair")
         valid = evidence[row["id"]].get("status") == "ok" and scored["status"] == "ok" and scored.get("missing", 0) == 0
         results.append(result(row, scored["score"] if valid else None, "succeeded" if valid else "failed",
                               diagnostics=scored))

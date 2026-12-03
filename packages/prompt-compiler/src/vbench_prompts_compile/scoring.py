@@ -93,12 +93,12 @@ def parsed_target(task, row, scheme, predictions, vocab):
     return predictions.get(text_key(task, row['prompt']))
 
 
-def score_one(row, scheme, evidence, predictions, vocab, codec=None, *, spatial_backend='repair-v2', action_interface='repair-v2.1', objects_backend='repair-v2'):
-    if spatial_backend not in {'repair-v2', 'legacy-official'}:
+def score_one(row, scheme, evidence, predictions, vocab, codec=None, *, spatial_backend='repair', action_interface='repair', objects_backend='repair'):
+    if spatial_backend not in {'repair', 'legacy-official'}:
         raise ValueError('unknown spatial backend: ' + str(spatial_backend))
-    if action_interface not in {'repair-v2.1', 'repair-v2', 'legacy-model'}:
+    if action_interface not in {'repair', 'legacy-model'}:
         raise ValueError('unknown Action interface: ' + str(action_interface))
-    if objects_backend not in {'repair-v2', 'legacy-official'}:
+    if objects_backend not in {'repair', 'legacy-official'}:
         raise ValueError('unknown Objects backend: ' + str(objects_backend))
     task = row['task']
     frames = 1 if task == 'action' else 16
@@ -128,8 +128,8 @@ def score_one(row, scheme, evidence, predictions, vocab, codec=None, *, spatial_
         return {**result, 'score':sum(scores)/16, 'coverage':covered/16, 'abstention':abstained/16,
             'missing':1-covered/16, 'target':labels, 'status':'ok' if covered==16 else 'partial', 'frame_scores':scores}
     target = parsed_target(task, row, scheme, predictions, vocab)
-    if task == 'action' and scheme == 'Repair-model' and action_interface in {'repair-v2.1', 'repair-v2'}:
-        resolution = compile_action(row['prompt'], target, vocab, scope_guard=action_interface == 'repair-v2.1')
+    if task == 'action' and scheme == 'Repair-model' and action_interface == 'repair':
+        resolution = compile_action(row['prompt'], target, vocab, scope_guard=True)
         result['action_resolution'] = resolution
         target = resolution['target']
     result['target'] = target
@@ -140,17 +140,23 @@ def score_one(row, scheme, evidence, predictions, vocab, codec=None, *, spatial_
     if not isinstance(values, list) or not values:
         result['status'] = 'empty_parse'; return result
     if scheme != 'Origin':
-        target = backend_target(task, target, codec, normalize_spatial=spatial_backend=='repair-v2')
+        target = backend_target(task, target, codec, normalize_spatial=spatial_backend == 'repair')
         values = target[key]
     result['backend_target'] = target
     if not good:
         return result
-    if task == 'objects' and scheme != 'Origin' and objects_backend == 'repair-v2':
+    if task == 'objects' and scheme != 'Origin' and objects_backend == 'repair':
         try:
-            return {**result, **objects_repair.video_scores(values, evidence.get('frame_detections', []))}
+            return {**result, **objects_repair.video_scores(values, evidence.get('frame_detections', []), confirmation='confidence_gated')}
         except (ValueError, TypeError) as error:
             return {**result, 'status': 'invalid_objects_evidence', 'errors': [str(error)]}
     if task == 'action':
+        class_probs = evidence.get('class_probs')
+        if scheme != 'Origin' and isinstance(class_probs, dict) and class_probs:
+            scores = [float(class_probs.get(label, 0.0)) if label != 'other' else 0.0 for label in values]
+            return {**result, 'score': sum(scores)/len(scores), 'coverage': 1., 'missing': 0.,
+                'abstention': values.count('other')/len(values), 'status': 'ok', 'frame_scores': [sum(scores)/len(scores)],
+                'known_class_score': sum(s for l,s in zip(values,scores) if l!='other')/max(1,sum(l!='other' for l in values))}
         if not evidence.get('top5'):
             return result
         scores = [float(action_score(label, evidence['top5'])) if label != 'other' else 0. for label in values]
@@ -169,7 +175,7 @@ def score_one(row, scheme, evidence, predictions, vocab, codec=None, *, spatial_
             else:
                 components = []
                 for triple in values:
-                    if scheme != 'Origin' and spatial_backend == 'repair-v2':
+                    if scheme != 'Origin' and spatial_backend == 'repair':
                         components.append(spatial_repair.frame_score(triple, frame))
                     else:
                         mapped = {'object_a':triple['subject'], 'object_b':triple['object'], 'relationship':RELATIONS[triple['relation']]}

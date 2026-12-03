@@ -7,8 +7,7 @@ from __future__ import annotations
 
 import re
 
-from .caption_foreground import select_caption_box
-from .caption_foreground_v2 import normalize_caption
+from .caption_foreground import normalize_caption, select_caption_box
 
 
 RELATION_CLAUSE = re.compile(

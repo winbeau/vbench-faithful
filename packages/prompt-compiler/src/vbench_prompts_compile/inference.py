@@ -253,10 +253,10 @@ class AdapterRouter:
         max_new_tokens: int = 256,
         canonicalize_action_output: bool = False,
         canonicalize_entity_output: bool = False,
-        action_interface: str = 'repair-v2.1',
+        action_interface: str = 'repair',
         action_prompt: str | None = None,
     ) -> Prediction:
-        if action_interface not in {'repair-v2.1', 'repair-v2', 'legacy-model'}:
+        if action_interface not in {'repair', 'legacy-model'}:
             raise RoutingError('unknown Action interface: ' + str(action_interface))
         adapter = self.route(task)
         raw = self.generate(user, max_new_tokens=max_new_tokens)
@@ -265,7 +265,7 @@ class AdapterRouter:
         if task == "spatial" and self.spatial_relation_space == "four_directions" and value is not None:
             value, direction_errors = validate_direction_output(value)
             errors = tuple(errors) + direction_errors
-        if task == 'action' and action_interface in {'repair-v2.1', 'repair-v2'}:
+        if task == 'action' and action_interface == 'repair':
             from .action_repair import compile_action
             from .sources import load_k400
 
@@ -275,8 +275,7 @@ class AdapterRouter:
             prompt = action_prompt if action_prompt is not None else (extracted if marker else user)
             if not hasattr(self, '_action_vocabulary'):
                 self._action_vocabulary = load_k400()
-            postprocess = compile_action(prompt, value, self._action_vocabulary,
-                                         scope_guard=action_interface == 'repair-v2.1')
+            postprocess = compile_action(prompt, value, self._action_vocabulary, scope_guard=True)
             value = postprocess['target']
             if postprocess['changed']:
                 errors = tuple(errors) + ('action_repaired:' + postprocess['method'],)

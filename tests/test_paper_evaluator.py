@@ -66,10 +66,10 @@ def test_nonfinite_success_is_not_accepted(score):
 def test_default_routes_bind_all_nine_paper_methods():
     methods = json.loads((ROOT / "configs/reproduction/paper-methods.json").read_text())["methods"]
     assert set(methods) == set(PAPER) and len(PAPER) == 9 and len(OFFICIAL) == 16
-    assert methods["dynamic_degree"]["version"] == "aligned-v1"
-    assert methods["subject_consistency"]["version"] == "frozen-v5/evaluated-v9"
-    assert methods["spatial_relationship"]["step"] == 600
-    assert methods["human_action"]["interface"] == "repair-v2.1"
+    assert "aligned" in methods["dynamic_degree"]["interface"]
+    assert methods["subject_consistency"]["implementation"] == "subject_consistency.repair"
+    assert methods["human_action"]["interface"] == "repair"
+    assert "instance_clip" in methods["color"]["implementation"]
 
 
 def test_origin_plan_reports_the_official_method(tmp_path):

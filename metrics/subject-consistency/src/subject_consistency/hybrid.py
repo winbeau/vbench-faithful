@@ -1,4 +1,4 @@
-"""Local-weight entry point for the experimentally frozen v5 subject repair."""
+"""Local-weight entry point for the canonical hybrid subject localizer."""
 from __future__ import annotations
 
 import os

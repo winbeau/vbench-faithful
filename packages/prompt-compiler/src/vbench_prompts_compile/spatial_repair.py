@@ -13,7 +13,7 @@ from .experiments import RELATIONS
 from .official_replay import position_score as unsigned_position_score
 
 OPPOSITE = {'left': 'right', 'right': 'left', 'above': 'below', 'below': 'above'}
-BACKEND_VERSION = 'repair-v2'
+BACKEND_VERSION = 'repair'
 
 
 def entity_name(name, aliases=None):

@@ -136,8 +136,8 @@ def execute(args: argparse.Namespace) -> int:
         summary = RunSummary(
             "multiple-objects", backend, status, len(results), succeeded, failed,
             frame_count, aggregate,
-            "vbench1-hard-frame-conjunction-mean" if backend == "vbench"
-            else f"confidence-{config.aggregation_mode}-frame-mean-v1",
+            "vbench-official-frame-conjunction-mean" if backend == "vbench"
+            else f"confidence-{config.aggregation_mode}-frame-mean",
         )
         destination = output_root / "multiple-objects" / backend / current_run
         write_results(

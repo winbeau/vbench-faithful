@@ -132,7 +132,7 @@ class CliSmokeTests(unittest.TestCase):
             backend.assert_not_called()
             self.assertEqual(calls["encoding_mode"], "preencode_full")
             info = json.loads(next((root / "out").glob("subject-consistency/audit/*/summary.json")).read_text())
-            self.assertIn("subject-isolated-full-all-pairs-v2", str(info))
+            self.assertIn("subject-isolated-full-all-pairs", str(info))
 
     def test_hybrid_both_keeps_origin_and_uses_frozen_current_clip_method(self):
         calls = {}
@@ -150,13 +150,13 @@ class CliSmokeTests(unittest.TestCase):
                     "--video", str(video), "--output", str(root / "out")])
             self.assertEqual(code, 0)
             self.assertEqual([call.args[0] for call in backend.call_args_list], ["vbench"])
-            self.assertEqual(calls["localizer"], "hybrid_v5")
+            self.assertEqual(calls["localizer"], "hybrid")
             self.assertEqual(calls["encoding_mode"], "preencode_crop")
             self.assertEqual(calls["missing_policy"], "exclude")
             self.assertEqual(calls["instance_mode"], "union")
             self.assertIsNone(calls["root"])
             summary = json.loads(next((root / "out").glob("subject-consistency/audit/*/summary.json")).read_text())
-            self.assertIn("subject-hybrid-v5-isolated-crop-all-pairs-exclude", str(summary))
+            self.assertIn("subject-repair-hybrid-all-pairs", str(summary))
 
     def test_hybrid_rejects_options_that_would_change_the_measured_method(self):
         with tempfile.TemporaryDirectory() as directory:

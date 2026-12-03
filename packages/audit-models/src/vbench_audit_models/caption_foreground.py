@@ -7,11 +7,16 @@ from pathlib import Path
 import numpy as np
 
 
+def normalize_caption(text, policy):
+    regex = policy.get('viewpoint_prefix_regex')
+    return re.sub(regex, '', text.lower(), count=1).strip() if regex else text.lower().strip()
+
+
 def caption_head(text, policy):
     # Restrict matching to the described noun phrase, before its attributes or
     # context. 'window on a tower' describes a window; 'glass shower door' has
     # head door, not glass or shower. Unknown heads remain explicit.
-    text = text.lower()
+    text = normalize_caption(text, policy)
     protected = [m.span() for aliases in (policy['object_aliases'], policy['scene_aliases'])
                  for alias in aliases if ' ' in alias
                  for m in re.finditer(r'\b'+re.escape(alias)+r'(?:s|es)?\b', text)]

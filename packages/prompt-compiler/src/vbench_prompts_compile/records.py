@@ -136,6 +136,8 @@ SINGULAR_S_WORDS = frozenset(
         "lens", "house", "mouse", "course", "horse", "plus", "status", "analysis", "business",
         "campus", "corps", "atlas", "basis", "chaos", "chess", "cross", "iris", "justice",
         "office", "practice", "promise", "purpose", "release", "service", "surface", "tennis",
+        "scissors", "glasses", "sunglasses", "pants", "trousers", "shorts", "jeans",
+        "pliers", "tweezers", "binoculars", "goggles", "headphones", "earphones", "stairs", "clothes",
     }
 )
 

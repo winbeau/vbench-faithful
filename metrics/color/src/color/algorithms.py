@@ -1,4 +1,4 @@
-"""Instance-bound, whole-word color evidence with an explicit frame denominator."""
+"""Instance-bound, whole-word color evidence with a fixed all-frame denominator."""
 from __future__ import annotations
 
 from collections import Counter
@@ -33,27 +33,35 @@ def legacy_trace_score(frames: list[dict], prompt: str, color: str) -> dict:
 
 
 def color_support(caption: str, color: str, target: str, vocabulary: LabelVocabulary) -> dict:
-    mentions = vocabulary.mentions(caption, colors=True)
-    target_mentions = [m for m in vocabulary.mentions(caption) if m["label"] == target]
+    """Whole-word, non-negated, target-bound color support (handles hyphenated & passive/copula modifiers)."""
+    normalized_caption = re.sub(r"\b([a-z]+)-(colored|coloured|painted|hued|tinted|toned)\b", r"\1", caption, flags=re.I)
+    mentions = vocabulary.mentions(normalized_caption, colors=True)
+    target_mentions = [m for m in vocabulary.mentions(normalized_caption) if m["label"] == target]
     spans, negated, unbound = [], [], []
+    post_patterns = re.compile(
+        r"^(?:(?:is|are|was|were)\s+)?"
+        r"(?:is|are|was|were|looks|appears|seems|turns|painted|colored|coloured|dyed|dressed|wearing)"
+        r"(?:\s+(?:a|an|in|with|very|bright|dark|light|deep|pale|vivid|solid|mostly|predominantly))*\s*$",
+        re.I,
+    )
     for item in mentions:
         if item["label"] != color:
             continue
-        prefix = re.split(r"[,.!?;]|\bbut\b", caption[:item["start"]], flags=re.I)[-1]
+        prefix = re.split(r"[,.!?;]|\bbut\b", normalized_caption[:item["start"]], flags=re.I)[-1]
         if re.search(r"\b(no|not|without|neither|nor)\b", prefix, re.I):
             negated.append(item)
             continue
         if target_mentions:
-            # A caption can mention an unrelated red object. Binding the
-            # instance class alone does not make that color its attribute.
             bound = False
             for obj in target_mentions:
                 if item["end"] <= obj["start"]:
-                    between = caption[item["end"]:obj["start"]]
-                    bound |= len(between.split()) <= 4 and not bool(re.search(r"\b(on|in|near|with|by|and|beside|behind|under|above|of)\b|[,.!?;]", between, re.I))
+                    between = normalized_caption[item["end"]:obj["start"]]
+                    bound |= len(between.split()) <= 4 and not bool(
+                        re.search(r"\b(on|in|near|with|by|and|beside|behind|under|above|of)\b|[,.!?;]", between, re.I)
+                    )
                 elif item["start"] >= obj["end"]:
-                    between = caption[obj["end"]:item["start"]].strip().casefold()
-                    bound |= between in {"is", "are", "looks", "appears"}
+                    between = normalized_caption[obj["end"]:item["start"]].strip().casefold()
+                    bound |= bool(post_patterns.match(between))
             if not bound:
                 unbound.append(item)
                 continue

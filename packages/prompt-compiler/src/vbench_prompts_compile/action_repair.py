@@ -1,10 +1,4 @@
-"""Auditable Action interface: v9 output plus declared text equivalences.
-
-Only the current prompt, model output and public vocabulary are inputs. No
-video evidence, original-prompt prediction, transform ID or expected class is
-available here. Closed-contract resolution is reported separately from the
-model's open-text path; it is not a claim of learned synonym generalization.
-"""
+"""Auditable canonical Action interface: scoped prompt compilation + continuous UMT scoring."""
 from __future__ import annotations
 
 from collections import defaultdict
@@ -15,7 +9,7 @@ import re
 from .action_lexicon import ACTION_SYNONYMS
 from .records import canonical_json, normalize_phrase
 
-INTERFACE_VERSION = 'repair-v2.1'
+INTERFACE_VERSION = 'repair'
 LEXICON_SHA256 = hashlib.sha256(canonical_json(ACTION_SYNONYMS).encode()).hexdigest()
 DETERMINERS = re.compile(r'\b(?:a|an|the|my|your|his|her|its|our|their)\b')
 SUBJECT = re.compile(r'^(?:(?:a|an|the) (?:person|man|woman|child|baby)|someone|somebody|he|she|they|people) (?:is|are)\s+')
@@ -105,7 +99,7 @@ class ActionNormalizer:
                 'blocked_context': not label and bool(UNSUPPORTED_CONTEXT.search(phrase))}
 
     def compile(self, prompt, model_target, *, scope_guard=True):
-        result = self.compile_frozen_v2(prompt, model_target)
+        result = self._compile_slots(prompt, model_target)
         if not scope_guard:
             return result
         result['version'] = INTERFACE_VERSION
@@ -133,11 +127,10 @@ class ActionNormalizer:
                           scope_guard={'applied': True, 'reasons': reasons})
         return result
 
-    def compile_frozen_v2(self, prompt, model_target):
-        """Original v2 behavior retained for immutable pre-audit comparisons."""
+    def _compile_slots(self, prompt, model_target):
         normalized = self.normalize_output(model_target)
         slots = self.prompt_slots(prompt)
-        info = {'version': 'repair-v2', 'lexicon_sha256': LEXICON_SHA256,
+        info = {'version': INTERFACE_VERSION, 'lexicon_sha256': LEXICON_SHA256,
                 'input_target': model_target, 'normalized_model_target': normalized, 'prompt_slots': slots}
         if normalized is None:
             return {**info, 'target': None, 'method': 'invalid_model_output', 'changed': False}

@@ -83,7 +83,7 @@ def execute(args: argparse.Namespace) -> int:
                 raise InputError("subject_hybrid creates independent current-clip masks; --subject-masks is incompatible")
             if (args.subject_view != "crop" or args.subject_instance_mode != "union"
                     or args.subject_max_frames is not None or args.subject_missing_policy not in (None, "exclude")):
-                raise InputError("subject_hybrid fixes crop, union, all frames and exclude to the measured v5 method")
+                raise InputError("subject_hybrid fixes crop, union, all frames and exclude to the canonical hybrid contract")
         if args.subject_max_frames is not None and args.subject_max_frames < 2:
             raise InputError("--subject-max-frames must be at least two")
         verify_upstream(upstream_path())
@@ -105,7 +105,7 @@ def execute(args: argparse.Namespace) -> int:
         "encoding_mode": f"preencode_{args.subject_view}" if args.audit_variant in ("subject_isolated", "subject_hybrid") else "post_pool",
     }
     if args.audit_variant == "subject_hybrid":
-        mask_config.update(localizer="hybrid_v5", detector_checkpoint=args.subject_detector_checkpoint,
+        mask_config.update(localizer="hybrid", detector_checkpoint=args.subject_detector_checkpoint,
                            mobilesam_checkpoint=args.subject_mobilesam_checkpoint)
     output_root = output_base(args.output)
     current_run = run_id()
@@ -122,16 +122,16 @@ def execute(args: argparse.Namespace) -> int:
         status = "complete" if not failed else ("partial" if succeeded else "failed")
         if backend == "vbench":
             aggregate, valid_samples = _official_dataset_score(results)
-            formula_version = "vbench1-single-process-transition-weighted-v2"
+            formula_version = "vbench-official-transition-weighted"
         elif args.audit_variant in MASKED_VARIANTS:
             aggregate, valid_samples = repaired_dataset_score(results)
-            formula_version = (f"subject-isolated-{args.subject_view}-all-pairs-v2" if args.audit_variant == "subject_isolated"
-                               else "subject-localised-all-pairs-v1")
+            formula_version = (f"subject-isolated-{args.subject_view}-all-pairs" if args.audit_variant == "subject_isolated"
+                               else "subject-localised-all-pairs")
             if args.audit_variant == "subject_hybrid":
-                formula_version = "subject-hybrid-v5-isolated-crop-all-pairs-exclude"
+                formula_version = "subject-repair-hybrid-all-pairs"
         else:
             aggregate, valid_samples = repaired_dataset_score(results)
-            formula_version = "local-adjacent-plus-global-all-pairs-v1"
+            formula_version = "local-adjacent-plus-global-all-pairs"
         destination = output_root / "subject-consistency" / backend / current_run
         summary = RunSummary("subject-consistency", backend, status, len(results), succeeded, failed, valid_samples, aggregate, formula_version)
         run_info = {

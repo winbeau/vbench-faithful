@@ -156,7 +156,7 @@ def _masked_worker(result_path: str, gpu_id: int, videos: list[str], metadata: d
         import torch
         set_seed(seed)
         torch.cuda.set_device(gpu_id)
-        if mask_config.get("localizer") == "hybrid_v5":
+        if mask_config.get("localizer") == "hybrid":
             from .hybrid import DINO_SHA256, load_hybrid_provider
             if sha256_file(Path(dino_config["path"])) != DINO_SHA256:
                 raise ValueError("subject_hybrid requires the pinned DINO checkpoint")
@@ -182,7 +182,7 @@ def _masked_worker(result_path: str, gpu_id: int, videos: list[str], metadata: d
 
 
 def evaluate_masked_sharded(videos: list[Path], metadata: Mapping[str, Mapping[str, Any]], gpu_ids: list[int], dino_config: Mapping[str, Any], mask_config: Mapping[str, Any], seed: int = 42) -> list[dict[str, Any]]:
-    """Use independent offline masks or the current-clip v5 SAM localizer."""
+    """Use independent offline masks or the canonical current-clip hybrid localizer."""
     metadata_dict = {key: dict(value) for key, value in metadata.items()}
     config_dict = dict(dino_config)
     mask_dict = dict(mask_config)
